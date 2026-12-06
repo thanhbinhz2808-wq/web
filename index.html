@@ -67,12 +67,38 @@
         }
 
         /* Khu vực hiển thị lời bài hát bên phải */
-.lyrics-section {
+        
+/* Cột bên phải chứa cả tiêu đề và lời bài hát */
+.lyrics-column {
     flex: 1.2;
-    height: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.song-header {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.song-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(135, 206, 250, 0.5);
+    margin-bottom: 4px;
+}
+
+.song-artist {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Chỉnh lại .lyrics-section (bỏ flex: 1.2 vì đã chuyển ra .lyrics-column) */
+.lyrics-section {
+    height: 360px;
     overflow: hidden;
     position: relative;
-    /* Bỏ display: flex và justify-content: center để tránh xung đột tọa độ */
     mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
     -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
 }
@@ -196,14 +222,22 @@
 
     <canvas id="particles"></canvas>
 
-    <div class="artwork-section">
-    <video id="bgVideo" class="artwork-img" loop muted playsinline="metadata">
-        <source src="https://raw.githubusercontent.com/thanhbinhz2808-wq/videoo/main/sasuke.mp4" type="video/mp4">
-    </video>
-</div>
+    <div class="container">
+        <div class="artwork-section">
+            <video id="bgVideo" class="artwork-img" loop muted playsinline="metadata">
+                <source src="https://raw.githubusercontent.com/thanhbinhz2808-wq/videoo/main/sasuke.mp4" type="video/mp4">
+            </video>
+        </div>
 
-        <div class="lyrics-section">
-            <div class="lyrics-wrapper" id="lyricsWrapper"></div>
+        <div class="lyrics-column">
+            <div class="song-header">
+                <h1 class="song-title">Dự Báo Thời Tiết Hôm Nay Mưa</h1>
+                <p class="song-artist">-Thanh Binhz-</p>
+            </div>
+
+            <div class="lyrics-section">
+                <div class="lyrics-wrapper" id="lyricsWrapper"></div>
+            </div>
         </div>
     </div>
 
